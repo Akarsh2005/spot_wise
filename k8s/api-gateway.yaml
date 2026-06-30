@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: spotwise-api-gateway:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5001
+          env:
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_0_URI
+              value: "http://auth-service:8081"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_1_URI
+              value: "http://user-service:8082"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_2_URI
+              value: "http://provider-service:8083"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_3_URI
+              value: "http://booking-service:8084"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_4_URI
+              value: "http://payment-service:8085"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_5_URI
+              value: "ws://notification-service:8086"
+            - name: SPRING_CLOUD_GATEWAY_ROUTES_6_URI
+              value: "http://notification-service:8086"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 5001
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 5001
+            initialDelaySeconds: 30
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+  namespace: default
+spec:
+  type: NodePort
+  ports:
+    - port: 5001
+      targetPort: 5001
+      nodePort: 30501
+  selector:
+    app: api-gateway

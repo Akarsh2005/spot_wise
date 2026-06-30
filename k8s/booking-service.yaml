@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking-service
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booking-service
+  template:
+    metadata:
+      labels:
+        app: booking-service
+    spec:
+      containers:
+        - name: booking-service
+          image: spotwise-booking-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8084
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:postgresql://postgres-service:5432/spotwise_bookings"
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: spotwise-secret
+                  key: POSTGRES_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: spotwise-secret
+                  key: POSTGRES_PASSWORD
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              valueFrom:
+                configMapKeyRef:
+                  name: spotwise-config
+                  key: KAFKA_BOOTSTRAP_SERVERS
+            - name: APP_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: spotwise-secret
+                  key: JWT_SECRET
+            - name: FEIGN_CLIENT_USER-SERVICE_URL
+              value: "http://user-service:8082"
+            - name: FEIGN_CLIENT_PROVIDER-SERVICE_URL
+              value: "http://provider-service:8083"
+            - name: FEIGN_CLIENT_PAYMENT-SERVICE_URL
+              value: "http://payment-service:8085"
+            - name: FEIGN_CLIENT_NOTIFICATION-SERVICE_URL
+              value: "http://notification-service:8086"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8084
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8084
+            initialDelaySeconds: 30
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking-service
+  namespace: default
+spec:
+  ports:
+    - port: 8084
+      targetPort: 8084
+  selector:
+    app: booking-service
