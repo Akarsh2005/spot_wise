@@ -1,0 +1,39 @@
+# Compiled Java classes
+**/target/
+**/*.class
+
+# Package Files
+**/*.war
+**/*.ear
+**/*.zip
+**/*.tar.gz
+**/*.rar
+
+# Log files
+**/*.log
+
+# Virtual APIs / certs
+cacerts
+maven.cer
+
+# Node modules / frontend distribution
+**/node_modules/
+**/dist/
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+**/.DS_Store
+
+# IDE and Project Settings
+**/.idea/
+**/*.iml
+**/.classpath
+**/.project
+**/.settings/
+**/.vscode/
+**/*.suo
+**/*.ntvs*
+**/*.njsproj
+**/*.sln
+**/*.sw?
