@@ -1,0 +1,15 @@
+com\spotwise\auth\controller\AuthController.class
+com\spotwise\auth\dto\ProviderCredential.class
+com\spotwise\auth\dto\AuthResponse$SeekerResponse.class
+com\spotwise\auth\client\ProviderClient.class
+com\spotwise\auth\dto\SeekerRegisterRequest.class
+com\spotwise\auth\dto\AuthResponse$ProviderResponse.class
+com\spotwise\auth\config\JwtUtil.class
+com\spotwise\auth\dto\ProviderRegisterRequest.class
+com\spotwise\auth\dto\SeekerCredential.class
+com\spotwise\auth\exception\GlobalExceptionHandler.class
+com\spotwise\auth\client\UserClient.class
+com\spotwise\auth\config\SecurityConfig.class
+com\spotwise\auth\dto\LoginRequest.class
+com\spotwise\auth\dto\AuthResponse.class
+com\spotwise\auth\AuthServiceApplication.class
